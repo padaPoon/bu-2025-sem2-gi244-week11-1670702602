@@ -15,6 +15,8 @@ public class RotateCamera : MonoBehaviour
 
     void Update()
     {
-
+        var moveActionValue = moveAction.ReadValue<Vector2>();
+        var horizontalInput = moveActionValue.x;
+        transform.Rotate(Vector3.up, rotationSpeed * horizontalInput * Time.deltaTime);
     }
 }
